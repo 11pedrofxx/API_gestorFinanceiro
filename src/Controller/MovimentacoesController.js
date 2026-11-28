@@ -70,4 +70,8 @@ endpoints.get('/resumo', autenticarToken, async (req, resp) => {
     }
 });
 
+endpoints.get('/teste' , (req, resp) => {
+    
+})
+
 export default endpoints
