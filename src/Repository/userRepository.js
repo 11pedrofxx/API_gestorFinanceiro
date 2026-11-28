@@ -42,6 +42,7 @@ export async function Resumo(usuarioId) {
         group by usuarios.id, usuarios.nome, usuarios.saldo;
     `;
 
+    
     const [linhas] = await connection.query(command, [usuarioId]);
     return linhas;
 }
