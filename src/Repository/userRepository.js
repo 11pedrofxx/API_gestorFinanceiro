@@ -2,7 +2,6 @@ import connection from "./connection.js";
 
 export async function CriarConta(usuario) {
 
-    console.log('entrou no repo')
     const command = `
     insert into usuarios (nome, email, senha_hash)
     values (?, ?, ?)
@@ -27,4 +26,23 @@ export async function BuscarEmail(email) {
     let [resposta] = await connection.query(command, [email]);
     return resposta[0];
 
+}
+
+export async function Resumo(usuarioId) {
+    const command = `
+        select
+            usuarios.nome,
+            usuarios.saldo,
+            sum(case when movimentacoes.tipo = 'Entrada' then movimentacoes.valor else 0 end) as total_entradas,
+            sum(case when movimentacoes.tipo = 'Saida' then movimentacoes.valor else 0 end) as total_saidas
+        from usuarios
+        left join movimentacoes
+            on usuarios.id = movimentacoes.usuario_id
+        where usuarios.id = ?
+        group by usuarios.id, usuarios.nome, usuarios.saldo;
+    `;
+
+    
+    const [linhas] = await connection.query(command, [usuarioId]);
+    return linhas;
 }
