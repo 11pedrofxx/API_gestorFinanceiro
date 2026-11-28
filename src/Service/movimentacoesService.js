@@ -54,3 +54,19 @@ export async function DeletarMovimentacaoService(idMovimentacao, usuarioId) {
     const linhasAfetadas = await repo.deletarMovimentacao(idMovimentacao, usuarioId);
     return linhasAfetadas;
 }
+
+export async function ResumoService(usuarioId) {
+    const linhas = await repo.Resumo(usuarioId);
+    const linha = linhas[0];
+
+    if (!linha) {
+        throw new Error('Usuário não encontrado.');
+    }
+
+    return {
+        nome: linha.nome,
+        entradas: Number(linha.total_entradas ?? 0),
+        saidas: Number(linha.total_saidas ?? 0),
+        saldo: Number(linha.saldo ?? 0)
+    };
+}

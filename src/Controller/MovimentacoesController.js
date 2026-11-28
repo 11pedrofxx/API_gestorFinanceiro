@@ -60,4 +60,14 @@ endpoints.delete('/deletar-movimentacao', autenticarToken, async (req, resp) => 
     }
 });
 
+endpoints.get('/resumo', autenticarToken, async (req, resp) => {
+    try {
+        const usuarioId = req.usuario.id;
+        const resumo = await service.ResumoService(usuarioId);
+        resp.json(resumo);
+    } catch (error) {
+        resp.status(400).send(padraoErro(error));
+    }
+});
+
 export default endpoints
